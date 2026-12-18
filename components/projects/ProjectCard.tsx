@@ -1,76 +1,23 @@
 import Image from "next/image";
-import { Project } from "@/data/projects";
+import type { Project } from "@/data/projects";
+import ProjectVideo from "./ProjectVideo";
 
-type Props = {
-  project: Project;
-};
-
-export default function ProjectCard({ project }: Props) {
+export default function ProjectCard({ project }: { project: Project }) {
+  const portrait = project.format === "portrait";
   return (
-    <article
-      className="
-        group
-        overflow-hidden
-        rounded-3xl
-        border
-        border-white/10
-        bg-[#10131A]
-        transition-all
-        duration-300
-        hover:-translate-y-2
-        hover:border-blue-500/40
-        hover:shadow-2xl
-        hover:shadow-blue-500/10
-      "
-    >
-      {/* Project Image */}
-
-      <div className="relative h-64 overflow-hidden">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="
-            object-contain
-            transition-transform
-            duration-500
-            group-hover:scale-110
-          "
-        />
-
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-        {/* Category Badge */}
-        <div className="absolute bottom-5 left-5">
-          <span className="rounded-full bg-black/50 px-3 py-1 text-xs uppercase tracking-widest text-blue-300 backdrop-blur-md">
-            {project.category}
-          </span>
-        </div>
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10131A]">
+      <div className="relative aspect-video overflow-hidden bg-[#090b0f]">
+        <Image src={project.image} alt={project.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
+          className={portrait ? "object-cover object-[50%_38%]" : "object-cover"} />
       </div>
-
-      {/* Content */}
-
-      <div className="p-8">
-        <h3 className="text-3xl font-bold text-white">
-          {project.title}
-        </h3>
-
-        <p className="mt-4 leading-8 text-gray-400">
-          {project.description}
-        </p>
-
-        <button
-          className="
-            mt-8
-            text-blue-400
-            transition
-            group-hover:translate-x-2
-          "
-        >
-          Discover Project →
-        </button>
+      <div className="flex flex-1 flex-col items-start p-6 md:p-8">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[.19em] text-blue-300">{project.category}</p>
+        <h3 className="text-2xl font-bold text-white md:text-3xl">{project.title}</h3>
+        <p className="mt-3 mb-4 leading-relaxed text-gray-300">{project.description}</p>
+        {project.note && <p className="mb-3 text-sm text-gray-400">{project.note}</p>}
+        {project.credit && <p className="mb-4 text-sm leading-relaxed text-gray-400">{project.credit}</p>}
+        {project.video && <ProjectVideo src={project.video} poster={project.image}
+          title={project.title} action={project.action ?? "Watch video"} portrait={portrait} />}
       </div>
     </article>
   );
